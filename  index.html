@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical School - Learn English!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        skyBlue: '#E0F2FE',
+                        sunnyYellow: '#FEF08A',
+                        pastelPink: '#FCE7F3',
+                        mintGreen: '#DCFCE7',
+                        cuteOrange: '#FFEDD5',
+                        primaryPurple: '#F3E8FF',
+                        crayonRed: '#FECACA',
+                    },
+                    fontFamily: {
+                        bubblegum: ['Fredoka One', 'Comic Sans MS', 'cursive', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFFDF9;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .bubblegum-text {
+            font-family: 'Fredoka One', 'Comic Sans MS', sans-serif;
+        }
+        
+        /* Animaciones para simular el uso real de los objetos */
+        @keyframes bounce-item {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.08); }
+        }
+        @keyframes wiggle-pencil {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg) translate(-5px, -5px); }
+            75% { transform: rotate(15deg) translate(5px, 5px); }
+        }
+        @keyframes spin-clock {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes open-book {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15) rotate(-8deg); }
+        }
+        @keyframes draw-board {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(20px, 10px); }
+            75% { transform: translate(-10px, 20px); }
+        }
+        @keyframes wipe-eraser {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            33% { transform: translateX(-18px) rotate(-5deg); }
+            66% { transform: translateX(18px) rotate(5deg); }
+        }
+        @keyframes slide-ruler {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.2) translateY(3px); }
+        }
+        @keyframes open-backpack {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12) translateY(-8px); }
+        }
+        
+        .anim-bounce { animation: bounce-item 0.6s ease-in-out; }
+        .anim-wiggle { animation: wiggle-pencil 0.5s ease-in-out infinite; }
+        .anim-spin { animation: spin-clock 1.5s linear; }
+        .anim-book { animation: open-book 0.8s ease-in-out; }
+        .anim-board { animation: draw-board 1s ease-in-out; }
+        .anim-eraser { animation: wipe-eraser 0.6s ease-in-out 2; }
+        .anim-ruler { animation: slide-ruler 0.7s ease-in-out; }
+        .anim-backpack { animation: open-backpack 0.8s ease-in-out; }
+
+        .classroom-container {
+            position: relative;
+            background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 60%, #FEF08A 100%);
+            border: 10px solid #FBBF24;
+            box-shadow: 0 16px 0 #D97706, inset 0 0 40px rgba(251, 191, 36, 0.3);
+        }
+        .correct-glow {
+            box-shadow: 0 0 35px #22C55E;
+            border-color: #22C55E !important;
+            animation: bounce-item 0.5s ease;
+        }
+        .wrong-shake {
+            animation: shake 0.4s ease;
+            box-shadow: 0 0 35px #EF4444;
+            border-color: #EF4444 !important;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-12px); }
+            75% { transform: translateX(12px); }
+        }
+        .accent-badge {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 2px solid #FEF08A;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-childlike {
+            box-shadow: 0 8px 0 rgba(0,0,0,0.15);
+            transition: all 0.1s ease-in-out;
+        }
+        .btn-childlike:active {
+            transform: translateY(4px);
+            box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden p-2 sm:p-4 md:p-6 bg-[#FFFDF9]">
+
+    <!-- Chosen Palette: Creative Pastels (SkyBlue, SunnyYellow, MintGreen, PastelPink, CrayonRed) with deep organic text and highlights -->
+    <!-- Application Structure Plan: Two-section interactive game with top navigation, dynamic interactive playground spaces, custom SVG assets, and custom synthesized reactive audio events. Play Games now has an interior dashboard selector with dedicated Go Back features. -->
+    <!-- Visualization & Content Choices: Classroom illustration via modular custom SVGs, game challenges presented dynamically using state matrices. -->
+    <!-- CONFIRMATION: NO SVG external images used. NO Mermaid JS used. All graphics are responsive inline SVGs designed directly in the template. -->
+
+    <header class="w-full max-w-5xl mx-auto mb-4 bg-white rounded-3xl p-3 shadow-md border-4 border-amber-400 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3 pl-3">
+            <div class="w-12 h-12 rounded-full bg-amber-400 flex items-center justify-center text-2xl shadow-inner animate-bounce">🏫</div>
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-stone-800 bubblegum-text tracking-wider">MAGICAL SCHOOL</h1>
+                <p class="text-xs text-stone-500 font-semibold uppercase tracking-widest">Interactive Classroom</p>
+            </div>
+        </div>
+
+        <nav class="flex items-center gap-2">
+            <button onclick="switchSection('learn')" id="nav-learn" class="px-4 py-2 rounded-2xl font-bold text-sm md:text-base btn-childlike bg-amber-400 text-stone-800 border-b-4 border-amber-600">
+                📖 Learn Vocabulary
+            </button>
+            <button onclick="switchSection('games')" id="nav-games" class="px-4 py-2 rounded-2xl font-bold text-sm md:text-base btn-childlike bg-white text-stone-700 border border-stone-200 border-b-4 border-stone-300">
+                🎮 Play Games
+            </button>
+        </nav>
+    </header>
+
+    <main class="w-full max-w-5xl mx-auto flex-1 flex flex-col justify-center items-center">
+
+        <!-- APARTADO 1: LEARN VOCABULARY -->
+        <section id="section-learn" class="w-full flex flex-col items-center gap-6">
+            
+            <div class="text-center">
+                <h3 class="text-2xl md:text-3xl font-bold text-stone-800 bubblegum-text">Click on any object to discover!</h3>
+                <p class="text-sm md:text-base text-stone-500 font-medium">Explore the magic classroom with fun sounds and real actions!</p>
+            </div>
+
+            <!-- Virtual Classroom Wrapper (Original Reference) -->
+            <div class="w-full max-w-4xl aspect-[16/9] classroom-container rounded-[40px] relative overflow-hidden">
+                
+                <!-- BACKGROUND DECORATIONS - Wall and wood planks floor as shown in reference image -->
+                <div class="absolute inset-x-0 bottom-0 h-[28%] bg-[#E5A93C] border-t-8 border-[#B47F24]"></div> <!-- Floor line -->
+                
+                <!-- Wooden floor plank stripes -->
+                <div class="absolute inset-x-0 bottom-0 h-[28%] flex justify-around pointer-events-none opacity-20">
+                    <div class="w-1 h-full bg-[#8A5F14]"></div>
+                    <div class="w-1 h-full bg-[#8A5F14]"></div>
+                    <div class="w-1 h-full bg-[#8A5F14]"></div>
+                    <div class="w-1 h-full bg-[#8A5F14]"></div>
+                    <div class="w-1 h-full bg-[#8A5F14]"></div>
+                    <div class="w-1 h-full bg-[#8A5F14]"></div>
+                </div>
+
+                <!-- 1. BLACKBOARD (Chalkboard in center) -->
+                <button id="class-blackboard" onclick="handleLearnClick('Blackboard')" class="absolute left-[24%] top-[12%] w-[52%] h-[46%] bg-emerald-800 border-[10px] border-amber-900 rounded-3xl shadow-xl transition-transform hover:scale-102 flex flex-col justify-between p-1 overflow-hidden z-0">
+                    <div id="board-drawing" class="w-full h-full border-2 border-emerald-700 border-dashed rounded-2xl flex flex-col items-center justify-center relative">
+                        <div id="drawing-path" class="absolute inset-0 opacity-0 pointer-events-none flex items-center justify-center">
+                            <span class="text-yellow-200 text-6xl font-bold animate-ping">☺</span>
+                        </div>
+                    </div>
+                    <!-- Blackboard shelf with marker & eraser -->
+                    <div class="w-full h-2.5 bg-amber-950"></div>
+                </button>
+
+                <!-- 2. CLOCK (Red circular clock directly above the blackboard) -->
+                <button id="class-clock" onclick="handleLearnClick('Clock')" class="absolute left-[45%] top-[1.5%] w-[10%] aspect-square bg-[#EF4444] border-4 border-red-700 rounded-full shadow-lg hover:scale-105 flex flex-col items-center justify-center relative">
+                    <!-- Clock Face -->
+                    <div class="w-[88%] h-[88%] rounded-full bg-white border-2 border-stone-200 relative p-1">
+                        <div class="w-full h-full rounded-full relative">
+                            <div class="absolute top-0 left-1/2 -translate-x-1/2 text-[10px] font-black text-stone-800">12</div>
+                            <div class="absolute bottom-0 left-1/2 -translate-x-1/2 text-[10px] font-bold text-stone-600">6</div>
+                            <!-- Minute Hand (points straight up to 12) -->
+                            <div id="clock-minute" class="absolute top-1/2 left-1/2 w-0.5 h-[42%] bg-stone-900 origin-bottom -translate-x-1/2 -translate-y-full rounded"></div>
+                            <!-- Hour Hand (points to 11) -->
+                            <div id="clock-hour" class="absolute top-1/2 left-1/2 w-1 h-[28%] bg-red-600 origin-bottom -translate-x-1/2 -translate-y-full rounded" style="transform: rotate(-30deg) translate(-50%, -100%);"></div>
+                            <div class="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full bg-stone-900 -translate-x-1/2 -translate-y-1/2"></div>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- 3. MARKER (On Blackboard Tray - Enlarged & Highly Visible) -->
+                <button id="class-marker" onclick="handleLearnClick('Marker')" class="absolute left-[28%] top-[52.5%] w-[11%] h-[6%] transition-transform hover:scale-105 z-10">
+                    <svg viewBox="0 0 60 20" class="w-full h-full drop-shadow-sm">
+                        <rect x="5" y="4" width="14" height="13" rx="2" fill="#8B5CF6"/>
+                        <rect x="19" y="4" width="36" height="13" rx="1" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+                        <rect x="17" y="5" width="2" height="11" fill="#6D28D9" />
+                    </svg>
+                </button>
+
+                <!-- DESK 1 (Centro - Solo e Interactivo sin objetos encima) -->
+                <button id="class-desk" onclick="handleLearnClick('Desk')" class="absolute left-[36%] bottom-[2%] w-[28%] h-[24%] transition-transform hover:scale-105 z-10">
+                    <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-md">
+                        <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                        <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                        <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <ellipse cx="28" cy="130" rx="6" ry="3" fill="#1F2937" />
+                        <ellipse cx="172" cy="130" rx="6" ry="3" fill="#1F2937" />
+                    </svg>
+                </button>
+
+                <!-- DESK 2 (Pupitre izquierdo que sostiene Pencil y Eraser) -->
+                <div class="absolute left-[6%] bottom-[4%] w-[24%] h-[22%] pointer-events-none">
+                    <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-md">
+                        <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                        <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                        <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- 7. PENCIL (Encima del escritorio de manera natural, apoyado en la mesa sin flotar) -->
+                <button id="class-pencil" onclick="handleLearnClick('Pencil')" class="absolute left-[7%] bottom-[19%] w-[8%] h-[6%] transition-transform hover:scale-105 origin-bottom z-10">
+                    <svg viewBox="0 0 90 40" class="w-full h-full drop-shadow-md">
+                        <rect x="5" y="10" width="16" height="20" rx="4" fill="#F472B6"/>
+                        <rect x="21" y="10" width="8" height="20" fill="#94A3B8" stroke="#64748B" stroke-width="1"/>
+                        <rect x="29" y="10" width="42" height="20" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+                        <polygon points="71,10 86,20 71,30" fill="#FED7AA"/>
+                        <polygon points="79" y="15" x2="86" y2="20" stroke="#1F2937" />
+                    </svg>
+                </button>
+
+                <!-- 9. ERASER (Encima del escritorio de manera natural, apoyado en la mesa sin flotar, ubicado entre Pencil y Chair) -->
+                <button id="class-eraser" onclick="handleLearnClick('Eraser')" class="absolute left-[15.5%] bottom-[19%] w-[7%] h-[7%] transition-transform hover:scale-105 z-10">
+                    <svg viewBox="0 0 60 40" class="w-full h-full drop-shadow-md">
+                        <!-- Cuerpo borrador blanco real -->
+                        <polygon points="5,15 45,10 55,25 15,30" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                        <!-- Faja protectora azul/roja -->
+                        <polygon points="15,14 35,11 41,21 21,24" fill="#3B82F6" />
+                        <polygon points="35,11 45,10 51,20 41,21" fill="#EF4444" />
+                        <!-- Relieve de sombra inferior -->
+                        <polygon points="15,30 55,25 55,31 15,36" fill="#CBD5E1" />
+                    </svg>
+                </button>
+
+                <!-- DESK 3 (Pupitre derecho que sostiene Backpack y Ruler) -->
+                <div class="absolute left-[70%] bottom-[4%] w-[24%] h-[22%] pointer-events-none">
+                    <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-md">
+                        <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                        <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                        <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- 5. BACKPACK (Mochila apoyada encima de Desk 3, separada y sin encimarse) -->
+                <button id="class-backpack" onclick="handleLearnClick('Backpack')" class="absolute left-[71%] bottom-[22%] w-[13%] h-[26%] transition-transform hover:scale-105 z-10">
+                    <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-xl">
+                        <path d="M 35 24 C 35 10, 65 10, 65 24" stroke="#0891B2" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <rect x="18" y="24" width="64" height="84" rx="20" fill="#06B6D4" stroke="#0891B2" stroke-width="3.5" />
+                        <rect x="26" y="58" width="48" height="42" rx="12" fill="#FBBF24" stroke="#D97706" stroke-width="2.5" />
+                    </svg>
+                </button>
+
+                <!-- 8. RULER (Regla apoyada encima de Desk 3, separada y sin encimarse) -->
+                <button id="class-ruler" onclick="handleLearnClick('Ruler')" class="absolute left-[84%] bottom-[20%] w-[11%] h-[6%] transition-transform hover:scale-105 origin-left z-10">
+                    <svg viewBox="0 0 120 40" class="w-full h-full drop-shadow-sm" transform="rotate(-5)">
+                        <rect x="5" y="10" width="110" height="24" rx="4" fill="#22C55E" stroke="#15803D" stroke-width="2.5" />
+                        <line x1="15" y1="24" x2="15" y2="34" stroke="#166534" stroke-width="2.5" />
+                        <line x1="35" y1="24" x2="35" y2="34" stroke="#166534" stroke-width="2.5" />
+                        <line x1="55" y1="24" x2="55" y2="34" stroke="#166534" stroke-width="2.5" />
+                        <line x1="75" y1="24" x2="75" y2="34" stroke="#166534" stroke-width="2.5" />
+                        <line x1="92" y1="24" x2="92" y2="34" stroke="#166534" stroke-width="2.5" />
+                    </svg>
+                </button>
+
+                <!-- DESK 4 (Pupitre trasero que sostiene únicamente el libro Book) -->
+                <div class="absolute left-[40%] bottom-[24%] w-[20%] h-[16%] pointer-events-none">
+                    <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-md">
+                        <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                        <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                        <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <!-- 6. BOOK (Libro encima del pupitre trasero, bien posicionado) -->
+                <button id="class-book" onclick="handleLearnClick('Book')" class="absolute left-[43%] bottom-[35%] w-[14%] h-[14%] transition-transform hover:scale-105 z-10">
+                    <svg viewBox="0 0 80 60" class="w-full h-full drop-shadow-md">
+                        <polygon points="12,18 68,18 76,46 20,46" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+                        <polygon points="10,12 66,12 74,40 18,40" fill="#EF4444" stroke="#B91C1C" stroke-width="2" />
+                        <polygon points="15,16 61,16 67,36 21,36" fill="none" stroke="#FBBF24" stroke-width="1.5" />
+                        <path d="M10 12 Q14 26 18 40" stroke="#B91C1C" stroke-width="3" fill="none"/>
+                    </svg>
+                </button>
+
+                <!-- 4. CHAIR (Silla sola, sin escritorios pegados, alejada de la goma de borrar) -->
+                <button id="class-chair" onclick="handleLearnClick('Chair')" class="absolute left-[24%] bottom-[2%] w-[11%] h-[28%] transition-transform hover:scale-105 z-20">
+                    <svg viewBox="0 0 100 140" class="w-full h-full drop-shadow-lg">
+                        <path d="M 30 75 L 30 20 A 10 10 0 0 1 70 20 L 70 75" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="25" y="15" width="50" height="35" rx="12" fill="#2563EB" stroke="#1D4ED8" stroke-width="3" />
+                        <polygon points="12,75 88,75 80,55 20,55" fill="#1D4ED8" stroke="#172554" stroke-width="3" />
+                        <line x1="24" y1="75" x2="16" y2="135" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="76" y1="75" x2="84" y2="135" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+            </div>
+
+            <div id="display-card" class="w-full max-w-2xl bg-white rounded-3xl p-6 shadow-xl border-4 border-sky-400 flex flex-col items-center text-center gap-4 relative">
+                
+                <div class="absolute -top-4 right-6" id="accent-container">
+                    <span id="current-accent" class="accent-badge font-bold text-stone-700 shadow-sm">
+                        🌍 Accent: British English
+                    </span>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div id="display-icon" class="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center animate-bounce">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <circle cx="45" cy="45" r="23" fill="none" stroke="#60A5FA" stroke-width="8"/>
+                            <line x1="61" y1="61" x2="85" y2="85" stroke="#60A5FA" stroke-width="10" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h4 id="display-word" class="text-3xl md:text-5xl font-black text-stone-800 tracking-wide bubblegum-text">Choose an object!</h4>
+                </div>
+
+                <p id="display-description" class="text-lg md:text-xl text-stone-600 font-bold max-w-lg leading-relaxed">
+                    Click any item in the classroom above to play with it and learn its name!
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 mt-2">
+                    <button onclick="navigateVocab(-1)" class="px-6 py-3 rounded-2xl btn-childlike bg-pastelPink text-pink-700 hover:bg-pink-200 font-bold flex items-center gap-2 text-lg">
+                        ⬅️ Back
+                    </button>
+                    <button id="repeat-voice-btn" onclick="repeatCurrentVoice()" disabled class="px-8 py-3 rounded-2xl btn-childlike bg-sunnyYellow text-amber-955 font-bold flex items-center gap-2 text-xl disabled:opacity-50 disabled:cursor-not-allowed">
+                        📣 Repeat Word
+                    </button>
+                    <button onclick="navigateVocab(1)" class="px-6 py-3 rounded-2xl btn-childlike bg-mintGreen text-emerald-700 hover:bg-emerald-200 font-bold flex items-center gap-2 text-lg">
+                        Next ➡️
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- APARTADO 2: GAME - SELECCIÓN DE JUEGOS Y JUEGOS INTERNOS -->
+        <section id="section-games" class="w-full flex flex-col items-center gap-6 hidden">
+            
+            <!-- SUB-PANTALLA DE SELECCIÓN DE JUEGOS (FLASHCARDS) -->
+            <div id="games-selection-menu" class="w-full flex flex-col items-center gap-6">
+                <div class="text-center">
+                    <h3 class="text-3xl md:text-4xl font-black text-stone-800 bubblegum-text">Choose a Game! 🎮</h3>
+                    <p class="text-sm md:text-base text-stone-500 font-medium">Click on any card to start a fun game and practice English!</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full max-w-5xl px-4 mt-4">
+                    <!-- Tarjeta 1: Match the Word -->
+                    <button onclick="launchSubGame('match')" class="bg-pastelPink border-4 border-pink-400 rounded-[35px] p-6 shadow-xl hover:shadow-2xl transition-all duration-200 flex flex-col items-center gap-4 btn-childlike w-full">
+                        <div class="w-32 h-32 flex items-center justify-center bg-white rounded-3xl p-3 shadow-inner">
+                            <!-- SVG Card Match Illustration -->
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <rect x="8" y="14" width="38" height="58" rx="8" fill="#F43F5E" transform="rotate(-10 27 43)"/>
+                                <rect x="54" y="24" width="38" height="58" rx="8" fill="#3B82F6" transform="rotate(10 73 53)"/>
+                                <circle cx="27" cy="43" r="8" fill="#FEF08A"/>
+                                <path d="M 64 45 L 82 45 M 73 36 L 73 54" stroke="#FFF" stroke-width="4" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl md:text-2xl font-black text-pink-700 bubblegum-text tracking-wide">Match the Word</span>
+                        <p class="text-xs font-semibold text-pink-600 bg-white/60 px-3 py-1.5 rounded-full">Listen and find cards!</p>
+                    </button>
+
+                    <!-- Tarjeta 2: Find the Object -->
+                    <button onclick="launchSubGame('find')" class="bg-mintGreen border-4 border-emerald-400 rounded-[35px] p-6 shadow-xl hover:shadow-2xl transition-all duration-200 flex flex-col items-center gap-4 btn-childlike w-full">
+                        <div class="w-32 h-32 flex items-center justify-center bg-white rounded-3xl p-3 shadow-inner">
+                            <!-- SVG Find Search Illustration -->
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <circle cx="42" cy="42" r="24" fill="none" stroke="#10B981" stroke-width="8"/>
+                                <line x1="59" y1="59" x2="88" y2="88" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+                                <rect x="34" y="32" width="16" height="20" rx="3" fill="#F59E0B" />
+                            </svg>
+                        </div>
+                        <span class="text-xl md:text-2xl font-black text-emerald-700 bubblegum-text tracking-wide">Find the Object</span>
+                        <p class="text-xs font-semibold text-emerald-600 bg-white/60 px-3 py-1.5 rounded-full">Explore the classroom!</p>
+                    </button>
+
+                    <!-- Tarjeta 3: Memory Match -->
+                    <button onclick="launchSubGame('memory')" class="bg-[#F3E8FF] border-4 border-purple-400 rounded-[35px] p-6 shadow-xl hover:shadow-2xl transition-all duration-200 flex flex-col items-center gap-4 btn-childlike w-full">
+                        <div class="w-32 h-32 flex items-center justify-center bg-white rounded-3xl p-3 shadow-inner">
+                            <!-- SVG Memory Game Illustration -->
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <rect x="15" y="15" width="30" height="30" rx="6" fill="#A855F7" />
+                                <rect x="55" y="15" width="30" height="30" rx="6" fill="#F43F5E" />
+                                <rect x="15" y="55" width="30" height="30" rx="6" fill="#3B82F6" />
+                                <rect x="55" y="55" width="30" height="30" rx="6" fill="#10B981" />
+                                <circle cx="30" cy="30" r="5" fill="#FFF" />
+                                <circle cx="73" cy="54" r="7" fill="#FEF08A"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl md:text-2xl font-black text-purple-700 bubblegum-text tracking-wide">Match Cards</span>
+                        <p class="text-xs font-semibold text-purple-600 bg-white/60 px-3 py-1.5 rounded-full">Classic Memory game!</p>
+                    </button>
+
+                    <!-- Tarjeta 4: Pack the Backpack -->
+                    <button onclick="launchSubGame('pack')" class="bg-[#FFEDD5] border-4 border-orange-400 rounded-[35px] p-6 shadow-xl hover:shadow-2xl transition-all duration-200 flex flex-col items-center gap-4 btn-childlike w-full">
+                        <div class="w-32 h-32 flex items-center justify-center bg-white rounded-3xl p-3 shadow-inner">
+                            <!-- SVG Pack Backpack Game Illustration -->
+                            <svg viewBox="0 0 100 120" class="w-full h-full">
+                                <rect x="18" y="24" width="64" height="84" rx="20" fill="#06B6D4" stroke="#0891B2" stroke-width="3" />
+                                <rect x="26" y="58" width="48" height="42" rx="12" fill="#FBBF24" stroke="#D97706" stroke-width="2" />
+                                <!-- Arrow down indicating packing -->
+                                <path d="M 50 10 L 50 45 M 38 33 L 50 45 L 62 33" stroke="#EF4444" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-xl md:text-2xl font-black text-orange-700 bubblegum-text tracking-wide">Pack Backpack</span>
+                        <p class="text-xs font-semibold text-orange-600 bg-white/60 px-3 py-1.5 rounded-full">Drag items in!</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- JUEGO 1: MATCH THE WORD -->
+            <div id="game-match-container" class="w-full flex flex-col items-center gap-6 hidden">
+                <div class="w-full max-w-4xl flex justify-between items-center px-4">
+                    <button onclick="exitToGamesMenu()" class="px-5 py-2.5 rounded-2xl btn-childlike bg-stone-100 hover:bg-stone-200 border-b-4 border-stone-300 font-bold text-stone-700 flex items-center gap-1.5">
+                        ⬅️ Go Back
+                    </button>
+                    <span class="text-lg font-black text-pink-600 bubblegum-text">MATCH THE WORD</span>
+                </div>
+
+                <!-- Active Play Container -->
+                <div id="game-active-play" class="w-full flex flex-col items-center gap-6">
+                    <div class="bg-white rounded-3xl p-6 shadow-md border-4 border-purple-400 w-full max-w-md text-center">
+                        <span class="text-xs font-bold uppercase tracking-widest text-purple-400 block mb-1">FIND THIS OBJECT</span>
+                        <h4 id="game-target-word" class="text-4xl md:text-5xl font-black text-stone-800 bubblegum-text tracking-wide uppercase">
+                            PENCIL
+                        </h4>
+                        <button onclick="speakTargetWord()" class="mt-4 px-4 py-1 bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-600 rounded-full flex items-center gap-1 mx-auto transition-colors">
+                            🔊 Say Word Again
+                        </button>
+                    </div>
+
+                    <div id="game-options-container" class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full max-w-3xl px-4">
+                        <!-- Generado dinámicamente sin etiquetas -->
+                    </div>
+                </div>
+
+                <!-- Round End Congratulations Modal -->
+                <div id="game-round-end" class="hidden bg-white rounded-3xl p-8 shadow-xl border-4 border-amber-400 w-full max-w-lg text-center flex flex-col items-center gap-6 animate-bounce">
+                    <span class="text-6xl animate-bounce">🏆</span>
+                    <h4 id="game-round-title" class="text-3xl md:text-4xl font-black text-emerald-600 bubblegum-text">Amazing!</h4>
+                    <p id="game-round-msg" class="text-stone-600 font-bold text-xl">You found all 10/10 objects! You are a superstar! 🌟</p>
+                    <button onclick="startNewGameRoundFromScratch()" class="px-8 py-4 rounded-2xl btn-childlike bg-sunnyYellow text-amber-955 font-bold text-2xl">
+                        Play Again! 🔄
+                    </button>
+                </div>
+
+                <!-- Dashboard Score Info -->
+                <div class="flex items-center gap-8 mt-4 bg-white px-6 py-3 rounded-2xl shadow border border-stone-200">
+                    <div class="text-center">
+                        <span class="block text-xs font-semibold text-stone-400 uppercase">Correct 🎉</span>
+                        <span id="game-score" class="text-2xl font-extrabold text-emerald-500">0</span>
+                    </div>
+                    <div class="h-8 w-px bg-stone-200"></div>
+                    <div class="text-center">
+                        <button onclick="resetGameScore()" class="text-xs font-bold text-stone-400 hover:text-stone-600 underline">Reset score</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JUEGO 2: FIND THE OBJECT -->
+            <div id="game-find-container" class="w-full flex flex-col items-center gap-6 hidden">
+                <div class="w-full max-w-4xl flex justify-between items-center px-4">
+                    <button onclick="exitToGamesMenu()" class="px-5 py-2.5 rounded-2xl btn-childlike bg-stone-100 hover:bg-stone-200 border-b-4 border-stone-300 font-bold text-stone-700 flex items-center gap-1.5">
+                        ⬅️ Go Back
+                    </button>
+                    <span class="text-lg font-black text-emerald-600 bubblegum-text">FIND THE OBJECT</span>
+                </div>
+
+                <!-- Active Play Container for Find Game -->
+                <div id="game-find-active" class="w-full flex flex-col items-center gap-6">
+                    <!-- Prompter Card del Juego -->
+                    <div class="bg-white rounded-3xl p-5 shadow-lg border-4 border-mintGreen w-full max-w-md text-center flex flex-col items-center gap-3">
+                        <span class="text-xs font-bold tracking-widest text-emerald-500 uppercase block">PLAYGROUND AUDIO</span>
+                        <button id="find-game-audio-btn" onclick="playFindGamePromptSound()" class="w-20 h-20 rounded-full bg-emerald-400 hover:bg-emerald-500 text-white flex items-center justify-center text-4xl shadow-lg transform active:scale-95 transition-all">
+                            🔊
+                        </button>
+                        <p class="text-stone-600 font-bold text-base">Listen and click on the right object inside the classroom!</p>
+                    </div>
+
+                    <!-- Classroom Area -->
+                    <div class="w-full max-w-4xl aspect-[16/9] classroom-container rounded-[40px] relative overflow-hidden" id="find-classroom-wrapper">
+                        
+                        <!-- BACKGROUND DECORATIONS - Wall and wood planks floor as shown in reference image -->
+                        <div class="absolute inset-x-0 bottom-0 h-[28%] bg-[#E5A93C] border-t-8 border-[#B47F24]"></div> <!-- Floor line -->
+                        
+                        <!-- Wooden floor plank stripes -->
+                        <div class="absolute inset-x-0 bottom-0 h-[28%] flex justify-around pointer-events-none opacity-20">
+                            <div class="w-1 h-full bg-[#8A5F14]"></div>
+                            <div class="w-1 h-full bg-[#8A5F14]"></div>
+                            <div class="w-1 h-full bg-[#8A5F14]"></div>
+                            <div class="w-1 h-full bg-[#8A5F14]"></div>
+                            <div class="w-1 h-full bg-[#8A5F14]"></div>
+                            <div class="w-1 h-full bg-[#8A5F14]"></div>
+                        </div>
+
+                        <!-- 1. BLACKBOARD (Chalkboard in center) -->
+                        <button id="find-item-Blackboard" onclick="handleFindGameSubmit('Blackboard')" class="absolute left-[24%] top-[12%] w-[52%] h-[46%] bg-emerald-800 border-[10px] border-amber-900 rounded-3xl shadow-xl transition-transform hover:scale-102 flex flex-col justify-between p-1 overflow-hidden z-0">
+                            <div id="board-drawing-find" class="w-full h-full border-2 border-emerald-700 border-dashed rounded-2xl flex flex-col items-center justify-center relative">
+                                <div class="absolute inset-0 opacity-0 pointer-events-none flex items-center justify-center">
+                                    <span class="text-yellow-200 text-6xl font-bold animate-ping">☺</span>
+                                </div>
+                            </div>
+                            <!-- Blackboard shelf with marker & eraser -->
+                            <div class="w-full h-2.5 bg-amber-950"></div>
+                    </button>
+
+                        <!-- 2. CLOCK (Red circular clock directly above the blackboard) -->
+                        <button id="find-item-Clock" onclick="handleFindGameSubmit('Clock')" class="absolute left-[45%] top-[1.5%] w-[10%] aspect-square bg-[#EF4444] border-4 border-red-700 rounded-full shadow-lg hover:scale-105 flex flex-col items-center justify-center relative">
+                            <!-- Clock Face -->
+                            <div class="w-[88%] h-[88%] rounded-full bg-white border-2 border-stone-200 relative p-1">
+                                <div class="w-full h-full rounded-full relative">
+                                    <div class="absolute top-0 left-1/2 -translate-x-1/2 text-[10px] font-black text-stone-800">12</div>
+                                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 text-[10px] font-bold text-stone-600">6</div>
+                                    <!-- Minute Hand -->
+                                    <div class="absolute top-1/2 left-1/2 w-0.5 h-[42%] bg-stone-900 origin-bottom -translate-x-1/2 -translate-y-full rounded"></div>
+                                    <!-- Hour Hand -->
+                                    <div class="absolute top-1/2 left-1/2 w-1 h-[28%] bg-red-600 origin-bottom -translate-x-1/2 -translate-y-full rounded" style="transform: rotate(-30deg) translate(-50%, -100%);"></div>
+                                    <!-- center pin -->
+                                    <div class="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full bg-stone-900 -translate-x-1/2 -translate-y-1/2"></div>
+                                </div>
+                            </div>
+                        </button>
+
+                        <!-- 3. MARKER (On Blackboard Tray - Enlarged & Highly Visible) -->
+                        <button id="find-item-Marker" onclick="handleFindGameSubmit('Marker')" class="absolute left-[28%] top-[52.5%] w-[11%] h-[6%] transition-transform hover:scale-105 z-10">
+                            <svg viewBox="0 0 60 20" class="w-full h-full drop-shadow-sm">
+                                <rect x="5" y="4" width="14" height="13" rx="2" fill="#8B5CF6"/>
+                                <rect x="19" y="4" width="36" height="13" rx="1" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5" />
+                                <rect x="17" y="5" width="2" height="11" fill="#6D28D9" />
+                            </svg>
+                        </button>
+
+                        <!-- DESK 1 (Centro - Solo e Interactivo sin objetos encima) -->
+                        <button id="find-item-Desk" onclick="handleFindGameSubmit('Desk')" class="absolute left-[36%] bottom-[2%] w-[28%] h-[24%] transition-transform hover:scale-105 z-10">
+                            <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-md">
+                                <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                                <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                                <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                                <ellipse cx="28" cy="130" rx="6" ry="3" fill="#1F2937" />
+                                <ellipse cx="172" cy="130" rx="6" ry="3" fill="#1F2937" />
+                            </svg>
+                        </button>
+
+                        <!-- DESK 2 (Pupitre izquierdo que sostiene Pencil y Eraser) -->
+                        <div class="absolute left-[6%] bottom-[4%] w-[24%] h-[22%] pointer-events-none">
+                            <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-md">
+                                <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                                <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                                <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- 7. PENCIL (Encima del escritorio de manera natural, apoyado en la mesa sin flotar) -->
+                        <button id="find-item-Pencil" onclick="handleFindGameSubmit('Pencil')" class="absolute left-[7%] bottom-[19%] w-[8%] h-[6%] transition-transform hover:scale-105 origin-bottom z-10">
+                    <svg viewBox="0 0 90 40" class="w-full h-full drop-shadow-md">
+                        <rect x="5" y="10" width="16" height="20" rx="4" fill="#F472B6"/>
+                        <rect x="21" y="10" width="8" height="20" fill="#94A3B8" stroke="#64748B" stroke-width="1"/>
+                        <rect x="29" y="10" width="42" height="20" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+                        <polygon points="71,10 86,20 71,30" fill="#FED7AA"/>
+                        <polygon points="79,15 86,20 79,25" fill="#1F2937"/>
+                    </svg>
+                        </button>
+
+                        <!-- 9. ERASER (Encima del escritorio de manera natural, apoyado en la mesa sin flotar, ubicado entre Pencil y Chair) -->
+                        <button id="find-item-Eraser" onclick="handleFindGameSubmit('Eraser')" class="absolute left-[15.5%] bottom-[19%] w-[7%] h-[7%] transition-transform hover:scale-105 z-10">
+                        <svg viewBox="0 0 60 40" class="w-full h-full drop-shadow-md">
+                            <!-- Cuerpo borrador blanco real -->
+                            <polygon points="5,15 45,10 55,25 15,30" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                            <!-- Faja protectora azul/roja -->
+                            <polygon points="15,14 35,11 41,21 21,24" fill="#3B82F6" />
+                            <polygon points="35,11 45,10 51,20 41,21" fill="#EF4444" />
+                            <!-- Relieve de sombra inferior -->
+                            <polygon points="15,30 55,25 55,31 15,36" fill="#CBD5E1" />
+                        </svg>
+                        </button>
+
+                        <!-- DESK 3 (Pupitre derecho que sostiene Backpack y Ruler) -->
+                        <div class="absolute left-[70%] bottom-[4%] w-[24%] h-[22%] pointer-events-none">
+                            <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-md">
+                                <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                                <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                                <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- 5. BACKPACK (Mochila apoyada encima de Desk 3, separada y sin encimarse) -->
+                        <button id="find-item-Backpack" onclick="handleFindGameSubmit('Backpack')" class="absolute left-[71%] bottom-[22%] w-[13%] h-[26%] transition-transform hover:scale-105 z-10">
+                            <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-xl">
+                                <path d="M 35 24 C 35 10, 65 10, 65 24" stroke="#0891B2" stroke-width="8" fill="none" stroke-linecap="round"/>
+                                <rect x="18" y="24" width="64" height="84" rx="20" fill="#06B6D4" stroke="#0891B2" stroke-width="3.5" />
+                                <rect x="26" y="58" width="48" height="42" rx="12" fill="#FBBF24" stroke="#D97706" stroke-width="2.5" />
+                            </svg>
+                        </button>
+
+                        <!-- 8. RULER (Regla apoyada encima de Desk 3, separada y sin encimarse) -->
+                        <button id="find-item-Ruler" onclick="handleFindGameSubmit('Ruler')" class="absolute left-[84%] bottom-[20%] w-[11%] h-[6%] transition-transform hover:scale-105 origin-left z-10">
+                            <svg viewBox="0 0 120 40" class="w-full h-full drop-shadow-sm" transform="rotate(-5)">
+                                <rect x="5" y="10" width="110" height="24" rx="4" fill="#22C55E" stroke="#15803D" stroke-width="2.5" />
+                                <line x1="15" y1="24" x2="15" y2="34" stroke="#166534" stroke-width="2.5" />
+                                <line x1="35" y1="24" x2="35" y2="34" stroke="#166534" stroke-width="2.5" />
+                                <line x1="55" y1="24" x2="55" y2="34" stroke="#166534" stroke-width="2.5" />
+                                <line x1="75" y1="24" x2="75" y2="34" stroke="#166534" stroke-width="2.5" />
+                                <line x1="92" y1="24" x2="92" y2="34" stroke="#166534" stroke-width="2.5" />
+                            </svg>
+                        </button>
+
+                        <!-- DESK 4 (Pupitre trasero que sostiene únicamente el libro Book) -->
+                        <div class="absolute left-[40%] bottom-[24%] w-[20%] h-[16%] pointer-events-none">
+                            <svg viewBox="0 0 200 140" class="w-full h-full drop-shadow-md">
+                                <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                                <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                                <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- 6. BOOK (Libro encima del pupitre trasero, bien posicionado) -->
+                        <button id="find-item-Book" onclick="handleFindGameSubmit('Book')" class="absolute left-[43%] bottom-[35%] w-[14%] h-[14%] transition-transform hover:scale-105 z-10">
+                            <svg viewBox="0 0 80 60" class="w-full h-full drop-shadow-md">
+                                <polygon points="12,18 68,18 76,46 20,46" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+                                <polygon points="10,12 66,12 74,40 18,40" fill="#EF4444" stroke="#B91C1C" stroke-width="2" />
+                                <polygon points="15,16 61,16 67,36 21,36" fill="none" stroke="#FBBF24" stroke-width="1.5" />
+                                <path d="M10 12 Q14 26 18 40" stroke="#B91C1C" stroke-width="3" fill="none"/>
+                            </svg>
+                        </button>
+
+                        <!-- 4. CHAIR (Silla sola, sin escritorios pegados, alejada de la goma de borrar) -->
+                        <button id="find-item-Chair" onclick="handleFindGameSubmit('Chair')" class="absolute left-[24%] bottom-[2%] w-[11%] h-[28%] transition-transform hover:scale-105 z-20">
+                            <svg viewBox="0 0 100 140" class="w-full h-full drop-shadow-lg">
+                                <path d="M 30 75 L 30 20 A 10 10 0 0 1 70 20 L 70 75" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                                <rect x="25" y="15" width="50" height="35" rx="12" fill="#2563EB" stroke="#1D4ED8" stroke-width="3" />
+                                <polygon points="12,75 88,75 80,55 20,55" fill="#1D4ED8" stroke="#172554" stroke-width="3" />
+                                <line x1="24" y1="75" x2="16" y2="135" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="76" y1="75" x2="84" y2="135" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Round End Congratulations Modal for Find Object -->
+                <div id="game-find-round-end" class="hidden bg-white rounded-3xl p-8 shadow-xl border-4 border-amber-400 w-full max-w-lg text-center flex flex-col items-center gap-6 animate-bounce">
+                    <span class="text-6xl animate-bounce">🏆</span>
+                    <h4 id="game-find-round-title" class="text-3xl md:text-4xl font-black text-emerald-600 bubblegum-text">Amazing!</h4>
+                    <p id="game-find-round-msg" class="text-stone-600 font-bold text-xl">You found all the classroom objects! You are a superstar! 🌟</p>
+                    <div class="flex gap-4 w-full justify-center mt-2">
+                        <button onclick="startNewFindGameRoundFromScratch()" class="px-6 py-3 rounded-2xl btn-childlike bg-sunnyYellow text-amber-955 font-bold text-lg flex items-center gap-2">
+                            🔄 Play Again
+                        </button>
+                        <button onclick="exitToGamesMenu()" class="px-6 py-3 rounded-2xl btn-childlike bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold border-b-4 border-stone-300 text-lg flex items-center gap-2">
+                            🏠 Back to Games
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Find Game Score Info -->
+                <div id="game-find-score-container" class="flex items-center gap-8 mt-4 bg-white px-6 py-3 rounded-2xl shadow border border-stone-200">
+                    <div class="text-center">
+                        <span class="block text-xs font-semibold text-stone-400 uppercase">Correct 🎉</span>
+                        <span id="game-find-score" class="text-2xl font-extrabold text-emerald-500">0</span>
+                    </div>
+                    <div class="h-8 w-px bg-stone-200"></div>
+                    <div class="text-center">
+                        <button onclick="resetFindGameScore()" class="text-xs font-bold text-stone-400 hover:text-stone-600 underline">Reset score</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JUEGO 3: MEMORY MATCH -->
+            <div id="game-memory-container" class="w-full flex flex-col items-center gap-6 hidden">
+                <div class="w-full max-w-4xl flex justify-between items-center px-4">
+                    <button onclick="exitToGamesMenu()" class="px-5 py-2.5 rounded-2xl btn-childlike bg-stone-100 hover:bg-stone-200 border-b-4 border-stone-300 font-bold text-stone-700 flex items-center gap-1.5">
+                        ⬅️ Go Back
+                    </button>
+                    <span class="text-lg font-black text-purple-600 bubblegum-text">MEMORY MATCH</span>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-stone-600 font-bold text-lg">Find the matching word and picture pairs! 🌟</p>
+                </div>
+
+                <!-- Card Grid -->
+                <div id="memory-grid-container" class="grid grid-cols-3 sm:grid-cols-4 gap-4 w-full max-w-2xl px-4">
+                    <!-- Programmatically generated cards -->
+                </div>
+
+                <!-- Memory Match Congratulations Screen (Shown when completed) -->
+                <div id="memory-celebration" class="hidden bg-white rounded-3xl p-8 shadow-xl border-4 border-amber-400 w-full max-w-lg text-center flex flex-col items-center gap-6 animate-bounce">
+                    <span class="text-6xl animate-bounce">🏆</span>
+                    <h4 class="text-3xl md:text-4xl font-black text-emerald-600 bubblegum-text">Amazing!</h4>
+                    <p class="text-stone-600 font-bold text-xl">You matched all the memory cards! You are a genius! 🌟</p>
+                    <div class="flex gap-4 w-full justify-center mt-2">
+                        <button onclick="startNewMemoryGameRound()" class="px-6 py-3 rounded-2xl btn-childlike bg-sunnyYellow text-amber-955 font-bold text-lg flex items-center gap-2">
+                            🔄 Play Again
+                        </button>
+                        <button onclick="exitToGamesMenu()" class="px-6 py-3 rounded-2xl btn-childlike bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold border-b-4 border-stone-300 text-lg flex items-center gap-2">
+                            🏠 Back to Games
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JUEGO 4: PACK THE BACKPACK -->
+            <div id="game-pack-container" class="w-full flex flex-col items-center gap-6 hidden">
+                <div class="w-full max-w-4xl flex justify-between items-center px-4">
+                    <button onclick="exitToGamesMenu()" class="px-5 py-2.5 rounded-2xl btn-childlike bg-stone-100 hover:bg-stone-200 border-b-4 border-stone-300 font-bold text-stone-700 flex items-center gap-1.5">
+                        ⬅️ Go Back
+                    </button>
+                    <span class="text-lg font-black text-orange-600 bubblegum-text">PACK THE BACKPACK</span>
+                </div>
+
+                <!-- Active Play Container for Pack Game -->
+                <div id="game-pack-active" class="w-full flex flex-col items-center gap-6 select-none">
+                    <!-- Instruction Card -->
+                    <div class="bg-white rounded-3xl p-5 shadow-lg border-4 border-orange-400 w-full max-w-md text-center flex flex-col items-center gap-3">
+                        <span class="text-xs font-bold tracking-widest text-orange-500 uppercase block">PLAYGROUND AUDIO</span>
+                        <div class="flex items-center gap-4">
+                            <button id="pack-game-audio-btn" onclick="playPackGamePromptSound()" class="w-16 h-16 rounded-full bg-orange-400 hover:bg-orange-500 text-white flex items-center justify-center text-3xl shadow-lg transform active:scale-95 transition-all focus:outline-none">
+                                🔊
+                            </button>
+                            <h4 id="pack-instruction-text" class="text-xl md:text-2xl font-black text-stone-700 bubblegum-text text-left">
+                                Put the book in the backpack.
+                            </h4>
+                        </div>
+                    </div>
+
+                    <!-- Drag and Drop Playfield Area -->
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16 w-full max-w-4xl px-4 py-8 relative">
+                        
+                        <!-- Left Side items -->
+                        <div class="flex flex-row md:flex-col gap-6 justify-center">
+                            <div id="pack-drag-Book" onpointerdown="onPointerDown(event, 'Book')" onpointermove="onPointerMove(event)" onpointerup="onPointerUp(event, 'Book')" class="w-24 h-24 sm:w-28 sm:h-28 bg-white border-4 border-stone-200 rounded-3xl p-3 shadow-md cursor-grab active:cursor-grabbing flex items-center justify-center touch-none z-10"></div>
+                            <div id="pack-drag-Pencil" onpointerdown="onPointerDown(event, 'Pencil')" onpointermove="onPointerMove(event)" onpointerup="onPointerUp(event, 'Pencil')" class="w-24 h-24 sm:w-28 sm:h-28 bg-white border-4 border-stone-200 rounded-3xl p-3 shadow-md cursor-grab active:cursor-grabbing flex items-center justify-center touch-none z-10"></div>
+                            <div id="pack-drag-Eraser" onpointerdown="onPointerDown(event, 'Eraser')" onpointermove="onPointerMove(event)" onpointerup="onPointerUp(event, 'Eraser')" class="w-24 h-24 sm:w-28 sm:h-28 bg-white border-4 border-stone-200 rounded-3xl p-3 shadow-md cursor-grab active:cursor-grabbing flex items-center justify-center touch-none z-10"></div>
+                        </div>
+
+                        <!-- Central Open Backpack Target -->
+                        <div class="flex flex-col items-center gap-4 py-4">
+                            <div id="pack-backpack-target" class="w-48 h-56 md:w-56 md:h-64 flex items-center justify-center relative p-2">
+                                <!-- Open Backpack SVG -->
+                                <svg viewBox="0 0 100 120" class="w-full h-full drop-shadow-2xl">
+                                    <path d="M12 40 C 12 15, 88 15, 88 40 L 92 105 C 92 115, 8 115, 8 105 Z" fill="#06B6D4" stroke="#0891B2" stroke-width="4"/>
+                                    <ellipse cx="50" cy="40" rx="36" ry="12" fill="#083344" />
+                                    <path d="M15 40 Q 50 70 85 40 Q 50 15 15 40" fill="#06B6D4" stroke="#0891B2" stroke-width="3" opacity="0.9" />
+                                    <rect x="25" y="65" width="50" height="38" rx="10" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+                                    <path d="M 30 18 Q 50 2 70 18" stroke="#0e7490" stroke-width="6" fill="none" stroke-linecap="round"/>
+                                </svg>
+                                <div class="absolute inset-0 border-4 border-dashed border-cyan-400 rounded-[30px] opacity-40 animate-pulse pointer-events-none"></div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side items -->
+                        <div class="flex flex-row md:flex-col gap-6 justify-center">
+                            <div id="pack-drag-Marker" onpointerdown="onPointerDown(event, 'Marker')" onpointermove="onPointerMove(event)" onpointerup="onPointerUp(event, 'Marker')" class="w-24 h-24 sm:w-28 sm:h-28 bg-white border-4 border-stone-200 rounded-3xl p-3 shadow-md cursor-grab active:cursor-grabbing flex items-center justify-center touch-none z-10"></div>
+                            <div id="pack-drag-Ruler" onpointerdown="onPointerDown(event, 'Ruler')" onpointermove="onPointerMove(event)" onpointerup="onPointerUp(event, 'Ruler')" class="w-24 h-24 sm:w-28 sm:h-28 bg-white border-4 border-stone-200 rounded-3xl p-3 shadow-md cursor-grab active:cursor-grabbing flex items-center justify-center touch-none z-10"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Round End Congratulations Modal for Pack Game -->
+                <div id="game-pack-round-end" class="hidden bg-white rounded-3xl p-8 shadow-xl border-4 border-amber-400 w-full max-w-lg text-center flex flex-col items-center gap-6 animate-bounce">
+                    <span class="text-6xl animate-bounce">🎒🎉</span>
+                    <h4 class="text-3xl md:text-4xl font-black text-emerald-600 bubblegum-text">Great job!</h4>
+                    <p class="text-stone-600 font-bold text-xl">Your backpack is ready! 🌟</p>
+                    <p id="game-pack-final-score" class="text-2xl text-purple-600 font-extrabold bubblegum-text">Score: 10/10</p>
+                    <div class="flex gap-4 w-full justify-center mt-2">
+                        <button onclick="startNewPackGameRoundFromScratch()" class="px-6 py-3 rounded-2xl btn-childlike bg-sunnyYellow text-amber-955 font-bold text-lg flex items-center gap-2">
+                            🔄 Play Again
+                        </button>
+                        <button onclick="exitToGamesMenu()" class="px-6 py-3 rounded-2xl btn-childlike bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold border-b-4 border-stone-300 text-lg flex items-center gap-2">
+                            🏠 Back to Games
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pack Game Score Info -->
+                <div id="game-pack-score-container" class="flex items-center gap-8 mt-4 bg-white px-6 py-3 rounded-2xl shadow border border-stone-200">
+                    <div class="text-center">
+                        <span class="block text-xs font-semibold text-stone-400 uppercase">Correct 🎉</span>
+                        <span id="game-pack-score" class="text-2xl font-extrabold text-emerald-500">0</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="w-full max-w-5xl mx-auto mt-6 text-center border-t border-stone-200 pt-4 pb-2">
+        <p class="text-xs text-stone-400 font-bold uppercase tracking-wider">
+            Magical School Platform &copy; 2026. Made with inclusion, accessibility and diverse global english representations.
+        </p>
+    </footer>
+
+    <script>
+        const vocabulary = [
+            {
+                name: "Blackboard",
+                icon: "🟢",
+                desc: "A big blackboard! Our teacher writes happy words on it.",
+                animClass: "anim-board",
+                accentName: "UK English Accent",
+                langCode: "en-GB"
+            },
+            {
+                name: "Marker",
+                icon: "🖍️",
+                desc: "A colorful marker! It draws beautiful, funny lines.",
+                animClass: "anim-wiggle",
+                accentName: "South Africa English Accent",
+                langCode: "en-ZA"
+            },
+            {
+                name: "Book",
+                icon: "📖",
+                desc: "A magic book! Open it to read exciting adventure stories.",
+                animClass: "anim-book",
+                accentName: "US English Accent",
+                langCode: "en-US"
+            },
+            {
+                name: "Pencil",
+                icon: "✏️",
+                desc: "A little pencil! Use it to draw happy smiley faces.",
+                animClass: "anim-wiggle",
+                accentName: "Australia English Accent",
+                langCode: "en-AU"
+            },
+            {
+                name: "Eraser",
+                icon: "🧽",
+                desc: "A soft eraser! It wipes away all our pencil mistakes.",
+                animClass: "anim-eraser",
+                accentName: "Singapore English Accent",
+                langCode: "en-SG"
+            },
+            {
+                name: "Backpack",
+                icon: "🎒",
+                desc: "Your cute backpack! It carries all your toys and books.",
+                animClass: "anim-backpack",
+                accentName: "Canada English Accent",
+                langCode: "en-CA"
+            },
+            {
+                name: "Chair",
+                icon: "🪑",
+                desc: "A cozy chair! It is a comfy place to sit and listen.",
+                animClass: "anim-bounce",
+                accentName: "Ireland English Accent",
+                langCode: "en-IE"
+            },
+            {
+                name: "Desk",
+                icon: "🪵",
+                desc: "Your desk! It holds your papers while you paint and play.",
+                animClass: "anim-bounce",
+                accentName: "India English Accent",
+                langCode: "en-IN"
+            },
+            {
+                name: "Ruler",
+                icon: "📏",
+                desc: "A long ruler! It measures straight lines so they look neat.",
+                animClass: "anim-ruler",
+                accentName: "New Zealand English Accent",
+                langCode: "en-NZ"
+            },
+            {
+                name: "Clock",
+                icon: "⏰",
+                desc: "A tick-tock clock! It tells us when it is time to play.",
+                animClass: "anim-spin",
+                accentName: "Scotland English Accent",
+                langCode: "en-GB"
+            }
+        ];
+
+        const state = {
+            currentSection: "learn",
+            currentGame: "menu", // "menu" | "match" | "find" | "memory" | "pack"
+            activeLearnIndex: 0,
+            gameScore: 0,
+            targetGameWord: "",
+            targetFindGameWord: "", 
+            targetPackGameWord: "", // Palabra objetivo para Pack the Backpack
+            lastGameWord: "",
+            lastFindGameWord: "",
+            lastPackWord: "", // Previene duplicados consecutivos en Pack the Backpack
+            audioCtx: null,
+            gameRoundWords: [],
+            gameRoundIndex: 0,
+            gameCorrectCount: 0,
+            
+            // Variables de estado del juego de memoria
+            memoryCards: [],
+            selectedCards: [],
+            isLockBoard: false,
+
+            // Variables para Find Game Round
+            findGameRoundWords: [],
+            findGameRoundIndex: 0,
+            findGameCorrectOnFirstTry: 0,
+            findGameFirstTry: true,
+            findGameScore: 0,
+
+            // Variables para Pack Game Round
+            packGameRoundWords: [],
+            packGameRoundIndex: 0,
+            packGameCorrectCount: 0,
+            packGameFirstTry: true
+        };
+
+        let cachedVoices = [];
+        function populateVoices() {
+            if ('speechSynthesis' in window) {
+                cachedVoices = window.speechSynthesis.getVoices();
+            }
+        }
+        if ('speechSynthesis' in window) {
+            populateVoices();
+            window.speechSynthesis.onvoiceschanged = populateVoices;
+        }
+
+        // Generador dinámico de ilustraciones vectoriales infantiles y reales (Reemplaza logos y emojis abstractos, limpio de texto)
+        function getObjectSvg(name, sizeClass = "w-full h-full") {
+            const svgMap = {
+                "Blackboard": `
+                    <svg viewBox="0 0 100 100" class="${sizeClass}">
+                        <rect x="25" y="65" width="8" height="25" rx="3" fill="#78350F" />
+                        <rect x="67" y="65" width="8" height="25" rx="3" fill="#78350F" />
+                        <rect x="10" y="15" width="80" height="55" rx="10" fill="#78350F" />
+                        <rect x="16" y="21" width="68" height="43" rx="6" fill="#065F46" />
+                        <path d="M 25 38 Q 35 28 45 38 T 65 38" stroke="#FEF08A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <circle cx="50" cy="48" r="5" fill="#FCA5A5"/>
+                        <rect x="40" y="61" width="10" height="4" rx="1" fill="#FFFFFF"/>
+                    </svg>
+                `,
+                "Marker": `
+                    <svg viewBox="0 0 100 100" class="${sizeClass}">
+                        <rect x="36" y="28" width="28" height="52" rx="8" fill="#8B5CF6"/>
+                        <rect x="36" y="12" width="28" height="20" rx="4" fill="#6D28D9"/>
+                        <rect x="36" y="48" width="28" height="8" fill="#FFFFFF" opacity="0.6"/>
+                        <circle cx="45" cy="58" r="3.5" fill="#000" />
+                        <circle cx="55" cy="58" r="3.5" fill="#000" />
+                        <path d="M 46 65 Q 50 69 54 65" stroke="#000" stroke-width="2.5" fill="none" />
+                    </svg>
+                `,
+                "Book": `
+                    <svg viewBox="0 0 100 100" class="${sizeClass}">
+                        <rect x="10" y="20" width="80" height="64" rx="8" fill="#EF4444"/>
+                        <path d="M 15 24 Q 30 18 50 24 L 50 78 Q 30 72 15 78 Z" fill="#FFFFFF"/>
+                        <path d="M 85 24 Q 70 18 50 24 L 50 78 Q 70 72 85 78 Z" fill="#FFFDF9"/>
+                        <line x1="22" y1="36" x2="42" y2="36" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="22" y1="48" x2="38" y2="48" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="22" y1="60" x2="44" y2="60" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="58" y1="36" x2="78" y2="36" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="58" y1="48" x2="74" y2="48" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="58" y1="60" x2="70" y2="60" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                `,
+                "Pencil": `
+                    <svg viewBox="0 0 100 100" class="${sizeClass}">
+                        <rect x="38" y="68" width="24" height="18" rx="3" fill="#FB7185"/>
+                        <rect x="38" y="62" width="24" height="6" fill="#94A3B8"/>
+                        <rect x="38" y="22" width="24" height="40" fill="#FBBF24"/>
+                        <polygon points="38,22 50,2 62,22" fill="#FED7AA"/>
+                        <polygon points="45,10 50,2 55,10" fill="#1F2937"/>
+                        <circle cx="45" cy="40" r="3" fill="#000"/>
+                        <circle cx="55" cy="40" r="3" fill="#000"/>
+                    </svg>
+                `,
+                "Eraser": `
+                    <svg viewBox="0 0 100 100" class="${sizeClass}">
+                        <polygon points="5,15 45,10 55,25 15,30" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                        <polygon points="15,14 35,11 41,21 21,24" fill="#3B82F6" />
+                        <polygon points="35,11 45,10 51,20 41,21" fill="#EF4444" />
+                        <polygon points="15,30 55,25 55,31 15,36" fill="#CBD5E1" />
+                    </svg>
+                `,
+                "Backpack": `
+                    <svg viewBox="0 0 100 120" class="${sizeClass}">
+                        <path d="M 28 25 Q 50 10 72 25" stroke="#991B1B" stroke-width="8" fill="none" stroke-linecap="round"/>
+                        <rect x="18" y="24" width="64" height="84" rx="20" fill="#06B6D4" stroke="#0891B2" stroke-width="3.5" />
+                        <rect x="26" y="58" width="48" height="42" rx="12" fill="#FBBF24" stroke="#D97706" stroke-width="2.5" />
+                    </svg>
+                `,
+                "Chair": `
+                    <svg viewBox="0 0 100 140" class="${sizeClass}">
+                        <path d="M 30 75 L 30 20 A 10 10 0 0 1 70 20 L 70 75" fill="none" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="25" y="15" width="50" height="35" rx="12" fill="#2563EB" stroke="#1D4ED8" stroke-width="3" />
+                        <polygon points="12,75 88,75 80,55 20,55" fill="#1D4ED8" stroke="#172554" stroke-width="3" />
+                        <line x1="24" y1="75" x2="16" y2="135" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="76" y1="75" x2="84" y2="135" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                    </svg>
+                `,
+                "Desk": `
+                    <svg viewBox="0 0 200 140" class="${sizeClass}">
+                        <polygon points="10,35 190,35 175,10 25,10" fill="#FBAF51" stroke="#D97706" stroke-width="2" />
+                        <polygon points="20,35 180,35 174,65 26,65" fill="#24517A" stroke="#173F5F" stroke-width="2" />
+                        <line x1="32" y1="65" x2="28" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="168" y1="65" x2="172" y2="130" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+                        <ellipse cx="28" cy="130" rx="6" ry="3" fill="#1F2937" />
+                        <ellipse cx="172" cy="130" rx="6" ry="3" fill="#1F2937" />
+                    </svg>
+                `,
+                "Ruler": `
+                    <svg viewBox="0 0 100 100" class="${sizeClass}">
+                        <g transform="rotate(-15 50 50)">
+                            <rect x="10" y="32" width="80" height="36" rx="8" fill="#10B981"/>
+                            <line x1="20" y1="36" x2="20" y2="48" stroke="#D1FAE5" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="32" y1="36" x2="32" y2="48" stroke="#D1FAE5" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="56" y1="36" x2="56" y2="48" stroke="#D1FAE5" stroke-width="4" stroke-linecap="round"/>
+                            <line x1="75" y1="24" x2="75" y2="34" stroke="#166534" stroke-width="2.5" />
+                        </g>
+                    </svg>
+                `,
+                "Clock": `
+                    <svg viewBox="0 0 100 100" class="${sizeClass}">
+                        <circle cx="28" cy="20" r="14" fill="#EA580C"/>
+                        <circle cx="72" cy="20" r="14" fill="#EA580C"/>
+                        <path d="M 18 12 L 36 30" stroke="#9A3412" stroke-width="4"/>
+                        <path d="M 82 12 L 64 30" stroke="#9A3412" stroke-width="4"/>
+                        <circle cx="50" cy="56" r="34" fill="#FBBF24" stroke="#D97706" stroke-width="4"/>
+                        <circle cx="50" cy="56" r="26" fill="#FFFFFF"/>
+                        <line x1="50" y1="56" x2="50" y2="40" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="50" y1="56" x2="64" y2="56" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="50" cy="56" r="5" fill="#1F2937"/>
+                        <rect x="22" y="82" width="10" height="14" rx="3" fill="#D97706" transform="rotate(15 27 89)"/>
+                        <rect x="68" y="82" width="10" height="14" rx="3" fill="#D97706" transform="rotate(-15 73 89)"/>
+                    </svg>
+                `
+            };
+            return svgMap[name] || '';
+        }
+
+        function findFemaleVoice(langCode) {
+            if (cachedVoices.length === 0) populateVoices();
+            
+            let langVoices = cachedVoices.filter(v => v.lang.toLowerCase().replace('_', '-').startsWith(langCode.toLowerCase()));
+            if (langVoices.length === 0) {
+                langVoices = cachedVoices.filter(v => v.lang.toLowerCase().startsWith('en'));
+            }
+            
+            const femalePatterns = ['female', 'samantha', 'zira', 'hazel', 'karen', 'moira', 'tessa', 'veena', 'susan', 'heera', 'zoe', 'siri', 'fiona', 'susan', 'elena', 'victoria', 'melina', 'shanni', 'luna', 'microsoft zira'];
+            
+            let femaleVoice = langVoices.find(v => {
+                const nameLower = v.name.toLowerCase();
+                return femalePatterns.some(pattern => nameLower.includes(pattern));
+            });
+            
+            if (!femaleVoice) {
+                const allEnVoices = cachedVoices.filter(v => v.lang.toLowerCase().startsWith('en'));
+                femaleVoice = allEnVoices.find(v => {
+                    const nameLower = v.name.toLowerCase();
+                    return femalePatterns.some(pattern => nameLower.includes(pattern));
+                });
+            }
+            
+            return femaleVoice || langVoices[0] || cachedVoices.find(v => v.lang.toLowerCase().startsWith('en'));
+        }
+
+        function initAudio() {
+            if (!state.audioCtx) {
+                state.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playTone(type) {
+            initAudio();
+            if (!state.audioCtx) return;
+
+            const osc = state.audioCtx.createOscillator();
+            const gain = state.audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(state.audioCtx.destination);
+
+            if (type === 'success') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, state.audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, state.audioCtx.currentTime + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, state.audioCtx.currentTime + 0.2); // G5
+                gain.gain.setValueAtTime(0.3, state.audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, state.audioCtx.currentTime + 0.5);
+                osc.start();
+                osc.stop(state.audioCtx.currentTime + 0.5);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, state.audioCtx.currentTime);
+                osc.frequency.setValueAtTime(130, state.audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.2, state.audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, state.audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(state.audioCtx.currentTime + 0.4);
+            }
+        }
+
+        // Fluent Word-Only Speech Engine (Female teacher profile)
+        function speakOnlyTargetWord(item) {
+            if (!('speechSynthesis' in window)) return;
+            
+            setTimeout(() => {
+                window.speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(item.name);
+                const voice = findFemaleVoice(item.langCode);
+                if (voice) utterance.voice = voice;
+                
+                utterance.rate = 0.85;  
+                utterance.pitch = 1.2;  
+                window.speechSynthesis.speak(utterance);
+            }, 0);
+        }
+
+        // Custom sentence speech engine
+        function speakCustomSentence(text, langCode) {
+            if (!('speechSynthesis' in window)) return;
+            setTimeout(() => {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                const voice = findFemaleVoice(langCode);
+                if (voice) utterance.voice = voice;
+                utterance.rate = 0.85;
+                utterance.pitch = 1.2;
+                window.speechSynthesis.speak(utterance);
+            }, 0);
+        }
+
+        // Encouraging sound response engine (Positive reinforcement - Female teacher profile)
+        function speakEncouragement(type, langCode) {
+            if (!('speechSynthesis' in window)) return;
+            
+            setTimeout(() => {
+                window.speechSynthesis.cancel();
+                
+                let text = "";
+                let speed = 0.85;
+                let pitch = 1.25;
+
+                if (type === 'success') {
+                    text = "Very good!";
+                } else if (type === 'excellent') {
+                    text = "Excellent!";
+                } else {
+                    text = "Try again!";
+                    pitch = 1.15;
+                    speed = 0.8;
+                }
+
+                const utt = new SpeechSynthesisUtterance(text);
+                const voice = findFemaleVoice(langCode);
+                if (voice) utt.voice = voice;
+                utt.rate = speed;
+                utt.pitch = pitch;
+                window.speechSynthesis.speak(utt);
+            }, 0);
+        }
+
+        // CORRECCIÓN CLAVE: Función switchSection global declarada adecuadamente
+        function switchSection(target) {
+            const navs = ['learn', 'games']; // "story" fue completamente removido de la navegación principal
+            navs.forEach(n => {
+                const btn = document.getElementById(`nav-${n}`);
+                const sec = document.getElementById(`section-${n}`);
+                if (n === target) {
+                    btn?.classList.add('bg-amber-400', 'text-stone-800', 'border-amber-600');
+                    btn?.classList.remove('bg-white', 'text-stone-700', 'border-stone-300');
+                    sec?.classList.remove('hidden');
+                } else {
+                    btn?.classList.remove('bg-amber-400', 'text-stone-800', 'border-amber-600');
+                    btn?.classList.add('bg-white', 'text-stone-700', 'border-stone-300');
+                    sec?.classList.add('hidden');
+                }
+            });
+
+            // Saneamiento de vistas no seleccionadas
+            document.getElementById('section-learn')?.classList.add('hidden');
+            document.getElementById('section-games')?.classList.add('hidden');
+
+            if (target === 'learn') {
+                document.getElementById('section-learn')?.classList.remove('hidden');
+            } else if (target === 'games') {
+                document.getElementById('section-games')?.classList.remove('hidden');
+                showGamesMenu();
+            }
+
+            state.currentSection = target;
+        }
+
+        // --- SISTEMA DE SELECCIÓN DE JUEGOS INTERNOS (PLAY GAMES) ---
+        function showGamesMenu() {
+            state.currentGame = "menu";
+            
+            // Alternar visibilidad de sub-apartados
+            document.getElementById('games-selection-menu').classList.remove('hidden');
+            document.getElementById('game-match-container').classList.add('hidden');
+            document.getElementById('game-find-container').classList.add('hidden');
+            document.getElementById('game-memory-container').classList.add('hidden');
+            document.getElementById('game-pack-container').classList.add('hidden');
+            
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function launchSubGame(gameName) {
+            state.currentGame = gameName;
+            document.getElementById('games-selection-menu').classList.add('hidden');
+            
+            if (gameName === 'match') {
+                document.getElementById('game-match-container').classList.remove('hidden');
+                document.getElementById('game-find-container').classList.add('hidden');
+                document.getElementById('game-memory-container').classList.add('hidden');
+                document.getElementById('game-pack-container').classList.add('hidden');
+                startNewGameRoundFromScratch();
+            } else if (gameName === 'find') {
+                document.getElementById('game-match-container').classList.add('hidden');
+                document.getElementById('game-find-container').classList.remove('hidden');
+                document.getElementById('game-memory-container').classList.add('hidden');
+                document.getElementById('game-pack-container').classList.add('hidden');
+                startNewFindGameRoundFromScratch();
+            } else if (gameName === 'memory') {
+                document.getElementById('game-match-container').classList.add('hidden');
+                document.getElementById('game-find-container').classList.add('hidden');
+                document.getElementById('game-memory-container').classList.remove('hidden');
+                document.getElementById('game-pack-container').classList.add('hidden');
+                startNewMemoryGameRound();
+            } else if (gameName === 'pack') {
+                document.getElementById('game-match-container').classList.add('hidden');
+                document.getElementById('game-find-container').classList.add('hidden');
+                document.getElementById('game-memory-container').classList.add('hidden');
+                document.getElementById('game-pack-container').classList.remove('hidden');
+                startNewPackGameRoundFromScratch();
+            }
+        }
+
+        function exitToGamesMenu() {
+            showGamesMenu();
+        }
+
+        // APARTADO 1: LEARN VOCABULARY LOGIC
+        function handleLearnClick(name) {
+            const index = vocabulary.findIndex(v => v.name === name);
+            if (index !== -1) {
+                state.activeLearnIndex = index;
+                renderLearnCard();
+            }
+        }
+
+        function triggerClassroomAnimation(name) {
+            const element = document.getElementById(`class-${name.toLowerCase()}`);
+            if (element) {
+                const animClass = vocabulary.find(v => v.name === name)?.animClass;
+                if (animClass) {
+                    element.classList.add(animClass);
+                    setTimeout(() => {
+                        element.classList.remove(animClass);
+                    }, 1600);
+                }
+            }
+        }
+
+        function renderLearnCard() {
+            const item = vocabulary[state.activeLearnIndex];
+            
+            document.getElementById('display-icon').innerHTML = getObjectSvg(item.name, "w-full h-full");
+            document.getElementById('display-word').textContent = item.name;
+            document.getElementById('display-description').textContent = item.desc;
+            
+            document.getElementById('current-accent').textContent = `🌍 Accent: ${item.accentName}`;
+            document.getElementById('repeat-voice-btn').removeAttribute('disabled');
+
+            triggerClassroomAnimation(item.name);
+            speakOnlyTargetWord(item);
+        }
+
+        function repeatCurrentVoice() {
+            const item = vocabulary[state.activeLearnIndex];
+            speakOnlyTargetWord(item);
+        }
+
+        function navigateVocab(direction) {
+            let nextIndex = state.activeLearnIndex + direction;
+            if (nextIndex >= vocabulary.length) {
+                nextIndex = 0;
+            } else if (nextIndex < 0) {
+                nextIndex = vocabulary.length - 1;
+            }
+            state.activeLearnIndex = nextIndex;
+            renderLearnCard();
+        }
+
+
+        // JUEGO 1: MATCH THE WORD (Mecánica de Rondas de 10)
+        function startNewGameRound() {
+            document.getElementById('game-active-play').classList.remove('hidden');
+            document.getElementById('game-round-end').classList.add('hidden');
+
+            if (!state.gameRoundWords || state.gameRoundWords.length === 0 || state.gameRoundIndex >= 10) {
+                initGameRound();
+            }
+
+            const correctItem = state.gameRoundWords[state.gameRoundIndex];
+            state.targetGameWord = correctItem.name;
+
+            document.getElementById('game-target-word').textContent = correctItem.name;
+
+            const remaining = vocabulary.filter(v => v.name !== correctItem.name);
+            const shuffledRemaining = remaining.sort(() => 0.5 - Math.random());
+            const options = [correctItem, shuffledRemaining[0], shuffledRemaining[1]].sort(() => 0.5 - Math.random());
+
+            const container = document.getElementById('game-options-container');
+            container.innerHTML = '';
+
+            options.forEach(opt => {
+                const button = document.createElement('button');
+                button.className = "bg-white border-4 border-stone-200 rounded-3xl p-6 shadow-md hover:shadow-xl transition-all duration-200 flex flex-col items-center justify-center gap-3 active:scale-95 h-48 w-full";
+                button.onclick = (e) => handleGameSelection(opt.name, button);
+                
+                button.innerHTML = `
+                    <div class="w-24 h-24 flex items-center justify-center animate-pulse" style="animation-duration: 4s;">
+                        ${getObjectSvg(opt.name, "w-full h-full")}
+                    </div>
+                `;
+                container.appendChild(button);
+            });
+
+            speakOnlyTargetWord(correctItem);
+        }
+
+        function initGameRound() {
+            let shuffled = [...vocabulary].sort(() => 0.5 - Math.random());
+            if (shuffled[0].name === state.lastGameWord && shuffled.length > 1) {
+                shuffled.push(shuffled.shift());
+            }
+            state.gameRoundWords = shuffled;
+            state.gameRoundIndex = 0;
+            state.gameCorrectCount = 0;
+        }
+
+        function startNewGameRoundFromScratch() {
+            initGameRound();
+            startNewGameRound();
+        }
+
+        function speakTargetWord() {
+            const item = vocabulary.find(v => v.name === state.targetGameWord);
+            if (item) speakOnlyTargetWord(item);
+        }
+
+        // BALANCED AND NATURAL DELAYS FOR 5 YEAR OLDS (1600ms = 700ms Audio speech + 900ms transition pause)
+        function handleGameSelection(selectedName, buttonElement) {
+            const buttons = document.querySelectorAll('#game-options-container button');
+            buttons.forEach(b => b.removeAttribute('onclick'));
+
+            const targetItem = vocabulary.find(v => v.name === state.targetGameWord);
+
+            if (selectedName === state.targetGameWord) {
+                buttonElement.classList.add('correct-glow');
+                buttonElement.innerHTML += `
+                    <span class="text-xl font-bold text-emerald-600 bubblegum-text mt-2 animate-bounce uppercase">
+                        ${selectedName}!
+                    </span>
+                `;
+                playTone('success');
+                speakEncouragement('success', targetItem.langCode);
+                
+                state.gameCorrectCount++;
+                state.gameScore++; 
+                document.getElementById('game-score').textContent = state.gameScore;
+                
+                state.lastGameWord = selectedName; 
+                state.gameRoundIndex++; 
+
+                setTimeout(() => {
+                    if (state.gameRoundIndex >= 10) {
+                        showGameRoundEnd();
+                    } else {
+                        startNewGameRound();
+                    }
+                }, 1600); // Perfectly balanced delay: allow "Very good!" to complete, then pause 0.9s
+            } else {
+                buttonElement.classList.add('wrong-shake');
+                buttonElement.innerHTML += `
+                    <span class="text-lg font-bold text-red-500 bubblegum-text mt-2 uppercase">
+                        ${selectedName}
+                    </span>
+                `;
+                playTone('error');
+                speakEncouragement('error', targetItem.langCode);
+                
+                state.gameRoundIndex++; 
+
+                setTimeout(() => {
+                    if (state.gameRoundIndex >= 10) {
+                        showGameRoundEnd();
+                    } else {
+                        startNewGameRound();
+                    }
+                }, 1600); // Perfectly balanced delay: allow "Try again!" to complete, then pause 0.8s
+            }
+        }
+
+        function showGameRoundEnd() {
+            document.getElementById('game-active-play').classList.add('hidden');
+            
+            const endScreen = document.getElementById('game-round-end');
+            endScreen.classList.remove('hidden');
+
+            const titleElem = document.getElementById('game-round-title');
+            const msgElem = document.getElementById('game-round-msg');
+
+            if (state.gameCorrectCount === 10) {
+                titleElem.textContent = "🏆 Perfect Score! 🏆";
+                titleElem.className = "text-3xl md:text-4xl font-black text-emerald-600 bubblegum-text animate-bounce";
+                msgElem.textContent = "Amazing! You found all 10/10 objects! You are a superstar! 🌟";
+                
+                setTimeout(() => {
+                    playTone('success');
+                    speakEncouragement('success', 'en-US');
+                }, 200);
+            } else {
+                titleElem.textContent = "🎈 Great Job! 🎈";
+                titleElem.className = "text-3xl md:text-4xl font-black text-amber-500 bubblegum-text";
+                msgElem.textContent = `You got ${state.gameCorrectCount} out of 10 objects correct! Let's play again to find them all! 🎉`;
+            }
+        }
+
+        function resetGameScore() {
+            state.gameScore = 0;
+            document.getElementById('game-score').textContent = "0";
+            if (!document.getElementById('game-round-end').classList.contains('hidden')) {
+                startNewGameRoundFromScratch();
+            }
+        }
+
+        // JUEGO 2: FIND THE OBJECT (Mecánica interna para Play Games)
+        function startNewFindGameRound() {
+            document.getElementById('game-find-active').classList.remove('hidden');
+            document.getElementById('game-find-round-end').classList.add('hidden');
+            document.getElementById('game-find-score-container').classList.remove('hidden');
+
+            if (!state.findGameRoundWords || state.findGameRoundWords.length === 0 || state.findGameRoundIndex >= 10) {
+                initFindGameRound();
+            }
+
+            const correctItem = state.findGameRoundWords[state.findGameRoundIndex];
+            state.targetFindGameWord = correctItem.name;
+            state.findGameFirstTry = true; // reset first try flag for this object
+
+            setTimeout(() => {
+                playFindGamePromptSound();
+            }, 200);
+        }
+
+        function initFindGameRound() {
+            let shuffled = [...vocabulary].sort(() => 0.5 - Math.random());
+            if (shuffled[0].name === state.lastFindGameWord && shuffled.length > 1) {
+                shuffled.push(shuffled.shift());
+            }
+            state.findGameRoundWords = shuffled;
+            state.findGameRoundIndex = 0;
+            state.findGameCorrectOnFirstTry = 0;
+            state.findGameFirstTry = true;
+        }
+
+        function startNewFindGameRoundFromScratch() {
+            initFindGameRound();
+            startNewFindGameRound();
+        }
+
+        // Voice cue for Find Game
+        function playFindGamePromptSound() {
+            const item = vocabulary.find(v => v.name === state.targetFindGameWord);
+            if (item) {
+                speakOnlyTargetWord(item);
+            }
+        }
+
+        // MODIFIED TO ONLY SPEAK ENCOURAGEMENT SOUNDS AND NEVER SPEAK CLICKED OBJECT NAMES
+        function handleFindGameSubmit(clickedName) {
+            const targetItem = vocabulary.find(v => v.name === state.targetFindGameWord);
+            const targetElement = document.getElementById(`find-item-${clickedName}`);
+
+            if (clickedName === state.targetFindGameWord) {
+                targetElement.classList.add('correct-glow');
+                playTone('success');
+                
+                // ONLY speak "Very good!" - no name of the clicked object is spoken
+                speakEncouragement('success', targetItem.langCode);
+
+                if (state.findGameFirstTry === true) {
+                    state.findGameCorrectOnFirstTry++;
+                    document.getElementById('game-find-score').textContent = state.findGameCorrectOnFirstTry;
+                }
+
+                state.lastFindGameWord = clickedName;
+                state.findGameRoundIndex++;
+
+                setTimeout(() => {
+                    targetElement.classList.remove('correct-glow');
+                    if (state.findGameRoundIndex >= 10) {
+                        showFindGameRoundEnd();
+                    } else {
+                        startNewFindGameRound();
+                    }
+                }, 1600); // Balanced transition delay to let "Very good!" play and pause naturally
+            } else {
+                targetElement.classList.add('wrong-shake');
+                playTone('error');
+                
+                // ONLY speak "Try again!" - no name of the clicked object is spoken
+                speakEncouragement('error', targetItem.langCode);
+                state.findGameFirstTry = false; // missed on first try
+
+                setTimeout(() => {
+                    targetElement.classList.remove('wrong-shake');
+                }, 1000); // Bolder wrong shake recovery window
+            }
+        }
+
+        function showFindGameRoundEnd() {
+            document.getElementById('game-find-active').classList.add('hidden');
+            document.getElementById('game-find-score-container').classList.add('hidden');
+            
+            const endScreen = document.getElementById('game-find-round-end');
+            endScreen.classList.remove('hidden');
+
+            const titleElem = document.getElementById('game-find-round-title');
+            const msgElem = document.getElementById('game-find-round-msg');
+
+            titleElem.textContent = "🎉 Congratulations!";
+            titleElem.className = "text-3xl md:text-4xl font-black text-emerald-600 bubblegum-text animate-bounce";
+            
+            msgElem.innerHTML = `
+                You found all 10 objects!<br>
+                <span class="text-2xl mt-4 block text-purple-600 font-extrabold bubblegum-text">Score: ${state.findGameCorrectOnFirstTry}/10</span>
+            `;
+            
+            setTimeout(() => {
+                playTone('success');
+                speakEncouragement('success', 'en-US');
+            }, 200);
+        }
+
+        function resetFindGameScore() {
+            state.findGameScore = 0;
+            state.findGameCorrectOnFirstTry = 0;
+            document.getElementById('game-find-score').textContent = "0";
+            if (!document.getElementById('game-find-round-end').classList.contains('hidden')) {
+                startNewFindGameRoundFromScratch();
+            }
+        }
+
+        // JUEGO 3: MEMORY MATCH (Mecánica interna para Play Games)
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function startNewMemoryGameRound() {
+            document.getElementById('memory-grid-container').classList.remove('hidden');
+            document.getElementById('memory-celebration').classList.add('hidden');
+
+            // Seleccionar 6 palabras aleatorias únicas de la lista de 10
+            const shuffledVocab = [...vocabulary].sort(() => 0.5 - Math.random());
+            const selectedVocab = shuffledVocab.slice(0, 6);
+
+            let cards = [];
+            selectedVocab.forEach((item, index) => {
+                cards.push({
+                    id: index * 2,
+                    pairId: item.name,
+                    type: 'image',
+                    langCode: item.langCode,
+                    isFlipped: false,
+                    isMatched: false
+                });
+                cards.push({
+                    id: index * 2 + 1,
+                    pairId: item.name,
+                    type: 'word',
+                    langCode: item.langCode,
+                    isFlipped: false,
+                    isMatched: false
+                });
+            });
+
+            state.memoryCards = shuffleArray(cards);
+            state.selectedCards = [];
+            state.isLockBoard = false;
+
+            const container = document.getElementById('memory-grid-container');
+            container.innerHTML = '';
+
+            state.memoryCards.forEach(card => {
+                const button = document.createElement('button');
+                button.id = `mem-card-${card.id}`;
+                button.className = "aspect-square bg-white border-4 border-stone-200 rounded-3xl p-2 relative btn-childlike focus:outline-none transition-all duration-300 flex items-center justify-center";
+                button.onclick = () => handleMemoryCardClick(card.id, button);
+                
+                button.innerHTML = `
+                    <div id="mem-card-back-${card.id}" class="absolute inset-0 bg-[#A855F7] rounded-2xl flex items-center justify-center border-4 border-purple-400 text-white font-black text-4xl bubblegum-text shadow-inner pointer-events-none">?</div>
+                    <div id="mem-card-front-${card.id}" class="hidden w-full h-full flex flex-col items-center justify-center pointer-events-none">
+                        ${card.type === 'image' ? getObjectSvg(card.pairId, "w-16 h-16 sm:w-20 sm:h-20") : `<span class="text-sm sm:text-base font-black text-stone-700 uppercase bubblegum-text text-center px-1">${card.pairId}</span>`}
+                    </div>
+                `;
+                container.appendChild(button);
+            });
+        }
+
+        // BALANCED AND NATURAL DELAYS FOR 5 YEAR OLDS
+        function handleMemoryCardClick(id, buttonElement) {
+            if (state.isLockBoard) return;
+            
+            const card = state.memoryCards.find(c => c.id === id);
+            if (!card || card.isFlipped || card.isMatched) return;
+
+            // Evitar seleccionar la misma carta dos veces seguidas en el mismo turno
+            if (state.selectedCards.length === 1 && state.selectedCards[0].card.id === card.id) return;
+
+            // Voltear carta (UI update)
+            card.isFlipped = true;
+            document.getElementById(`mem-card-back-${card.id}`).classList.add('hidden');
+            document.getElementById(`mem-card-front-${card.id}`).classList.remove('hidden');
+            buttonElement.classList.add('border-purple-500');
+
+            // MODIFIED: REMOVED speakOnlyTargetWord to prevent card name pronunciation on click.
+            // Only visual card flip action happens now.
+
+            state.selectedCards.push({ card, element: buttonElement });
+
+            if (state.selectedCards.length === 2) {
+                state.isLockBoard = true;
+                const [first, second] = state.selectedCards;
+
+                if (first.card.pairId === second.card.pairId) {
+                    // Match Correcto!
+                    first.card.isMatched = true;
+                    second.card.isMatched = true;
+
+                    first.element.classList.add('correct-glow');
+                    second.element.classList.add('correct-glow');
+
+                    playTone('success');
+                    
+                    // Delay speakEncouragement so the success tone can be heard, then speak "Very good!"
+                    setTimeout(() => {
+                        speakEncouragement('success', first.card.langCode);
+                    }, 1000);
+
+                    state.selectedCards = [];
+                    state.isLockBoard = false;
+
+                    // Comprobar si se han ganado todas las parejas
+                    const allMatched = state.memoryCards.every(c => c.isMatched);
+                    if (allMatched) {
+                        setTimeout(() => {
+                            showMemoryCelebration();
+                        }, 1700); // Balanced celebration transition (1000ms + 700ms pause)
+                    }
+                } else {
+                    // Match Incorrecto (Shake y ocultar tras demora)
+                    first.element.classList.add('wrong-shake');
+                    second.element.classList.add('wrong-shake');
+
+                    playTone('error');
+                    
+                    // Delay speakEncouragement so the error tone can be heard, then speak "Try again!"
+                    setTimeout(() => {
+                        speakEncouragement('error', first.card.langCode);
+                    }, 1000);
+
+                    setTimeout(() => {
+                        first.card.isFlipped = false;
+                        second.card.isFlipped = false;
+
+                        first.element.classList.remove('wrong-shake', 'border-purple-500');
+                        second.element.classList.remove('wrong-shake', 'border-purple-500');
+
+                        document.getElementById(`mem-card-back-${first.card.id}`).classList.remove('hidden');
+                        document.getElementById(`mem-card-front-${first.card.id}`).classList.add('hidden');
+
+                        document.getElementById(`mem-card-back-${second.card.id}`).classList.remove('hidden');
+                        document.getElementById(`mem-card-front-${second.card.id}`).classList.add('hidden');
+
+                        state.selectedCards = [];
+                        state.isLockBoard = false;
+                    }, 2000); // 2000ms allows the encouragement to speak fully (~700ms) plus a balanced pause before flipping back
+                }
+            }
+        }
+
+        function showMemoryCelebration() {
+            document.getElementById('memory-grid-container').classList.add('hidden');
+            document.getElementById('memory-celebration').classList.remove('hidden');
+            
+            setTimeout(() => {
+                playTone('success');
+                speakEncouragement('success', 'en-US');
+            }, 200);
+        }
+
+        // --- JUEGO 4: PACK THE BACKPACK (LÓGICA TÁCTIL POINTER EVENTS) ---
+        function initPackGameRound() {
+            const packItems = ["Book", "Pencil", "Eraser", "Marker", "Ruler"];
+            let round = [];
+            let last = "";
+            for (let i = 0; i < 10; i++) {
+                let choices = packItems.filter(item => item !== last);
+                let selected = choices[Math.floor(Math.random() * choices.length)];
+                round.push(selected);
+                last = selected;
+            }
+            state.packGameRoundWords = round;
+            state.packGameRoundIndex = 0;
+            state.packGameCorrectCount = 0;
+            state.packGameFirstTry = true;
+        }
+
+        function startNewPackGameRound() {
+            document.getElementById('game-pack-active').classList.remove('hidden');
+            document.getElementById('game-pack-round-end').classList.add('hidden');
+            document.getElementById('game-pack-score-container').classList.remove('hidden');
+
+            if (!state.packGameRoundWords || state.packGameRoundWords.length === 0 || state.packGameRoundIndex >= 10) {
+                initPackGameRound();
+            }
+
+            const correctItemName = state.packGameRoundWords[state.packGameRoundIndex];
+            state.targetPackGameWord = correctItemName;
+            state.packGameFirstTry = true;
+
+            // Actualizar la instrucción de texto
+            document.getElementById('pack-instruction-text').textContent = `Put the ${correctItemName.toLowerCase()} in the backpack.`;
+
+            // Inyectar ilustraciones vectoriales idénticas a los contenedores correspondientes de arrastre
+            const packItems = ["Book", "Pencil", "Eraser", "Marker", "Ruler"];
+            packItems.forEach(item => {
+                const el = document.getElementById(`pack-drag-${item}`);
+                if (el) {
+                    el.innerHTML = getObjectSvg(item, "w-16 h-16 sm:w-20 sm:h-20 pointer-events-none select-none");
+                    el.style.transform = '';
+                    el.style.opacity = '1';
+                    el.style.transition = '';
+                }
+            });
+
+            // Reproducir instrucción por voz femenina de maestra
+            setTimeout(() => {
+                playPackGamePromptSound();
+            }, 200);
+        }
+
+        function startNewPackGameRoundFromScratch() {
+            initPackGameRound();
+            startNewPackGameRound();
+            document.getElementById('game-pack-score').textContent = "0";
+        }
+
+        function playPackGamePromptSound() {
+            const item = state.packGameRoundWords[state.packGameRoundIndex];
+            if (item) {
+                const sentence = `Put the ${item.toLowerCase()} in the backpack.`;
+                speakCustomSentence(sentence, "en-US");
+            }
+        }
+
+        // Lógica de Pointer Events para Arrastre y Colocación (Drag and Drop compatible con móvil/touch)
+        let activeDragElement = null;
+        let dragOffset = { x: 0, y: 0 };
+
+        function onPointerDown(e, name) {
+            if (state.isLockBoard) return;
+            activeDragElement = e.currentTarget;
+            activeDragElement.setPointerCapture(e.pointerId);
+
+            const transform = activeDragElement.style.transform;
+            let tx = 0, ty = 0;
+            if (transform && transform.includes('translate')) {
+                const match = transform.match(/translate\(([^,]+)px,\s*([^)]+)px\)/);
+                if (match) {
+                    tx = parseFloat(match[1]);
+                    ty = parseFloat(match[2]);
+                }
+            }
+            dragOffset = {
+                startX: e.clientX,
+                startY: e.clientY,
+                tx: tx,
+                ty: ty
+            };
+            activeDragElement.style.transition = 'none';
+        }
+
+        function onPointerMove(e) {
+            if (!activeDragElement) return;
+            const dx = e.clientX - dragOffset.startX;
+            const dy = e.clientY - dragOffset.startY;
+            activeDragElement.style.transform = `translate(${dragOffset.tx + dx}px, ${dragOffset.ty + dy}px)`;
+        }
+
+        // BALANCED AND NATURAL DELAYS FOR 5 YEAR OLDS (1600ms = 700ms Audio speech + 900ms transition pause)
+        function onPointerUp(e, name) {
+            if (!activeDragElement) return;
+            activeDragElement.releasePointerCapture(e.pointerId);
+            const el = activeDragElement;
+            activeDragElement = null;
+
+            // Verificar coincidencia / colisión con la mochila
+            const target = document.getElementById('pack-backpack-target');
+            const bRect = target.getBoundingClientRect();
+            const eRect = el.getBoundingClientRect();
+
+            const overlap = !(eRect.right < bRect.left || 
+                              eRect.left > bRect.right || 
+                              eRect.bottom < bRect.top || 
+                              eRect.top > bRect.bottom);
+
+            if (overlap && name === state.packGameRoundWords[state.packGameRoundIndex]) {
+                // CORRECTO!
+                el.classList.add('correct-glow');
+                playTone('success');
+                speakEncouragement('success', 'en-US');
+
+                if (state.packGameFirstTry === true) {
+                    state.packGameCorrectCount++;
+                    document.getElementById('game-pack-score').textContent = state.packGameCorrectCount;
+                }
+
+                state.packGameRoundIndex++;
+                state.isLockBoard = true;
+
+                // Animación fluida rápida entrando en la mochila
+                el.style.transition = 'all 0.4s ease-in-out'; 
+                el.style.transform = `translate(${dragOffset.tx + (bRect.left - eRect.left) + 20}px, ${dragOffset.ty + (bRect.top - eRect.top) + 20}px) scale(0.1)`;
+                el.style.opacity = '0';
+
+                setTimeout(() => {
+                    el.classList.remove('correct-glow');
+                    el.style.transition = '';
+                    el.style.transform = '';
+                    el.style.opacity = '1';
+                    state.isLockBoard = false;
+
+                    if (state.packGameRoundIndex >= 10) {
+                        showPackGameRoundEnd();
+                    } else {
+                        startNewPackGameRound();
+                    }
+                }, 1600); // Perfectly balanced delay: allow "Very good!" to complete, then pause 0.9s
+            } else {
+                // INCORRECTO o fuera de la mochila
+                if (overlap) {
+                    el.classList.add('wrong-shake');
+                    playTone('error');
+                    speakEncouragement('error', 'en-US');
+                    state.packGameFirstTry = false;
+                    setTimeout(() => {
+                        el.classList.remove('wrong-shake');
+                    }, 800); // Balanced shake recovery
+                }
+
+                // Retornar suavemente al lugar original
+                el.style.transition = 'transform 0.3s ease-out';
+                el.style.transform = '';
+                setTimeout(() => {
+                    el.style.transition = '';
+                }, 300);
+            }
+        }
+
+        function showPackGameRoundEnd() {
+            document.getElementById('game-pack-active').classList.add('hidden');
+            document.getElementById('game-pack-score-container').classList.add('hidden');
+
+            const endScreen = document.getElementById('game-pack-round-end');
+            endScreen.classList.remove('hidden');
+
+            document.getElementById('game-pack-final-score').textContent = `Score: ${state.packGameCorrectCount}/10`;
+
+            setTimeout(() => {
+                playTone('success');
+                speakEncouragement('success', 'en-US');
+            }, 200);
+        }
+    </script>
+</body>
+</html>
